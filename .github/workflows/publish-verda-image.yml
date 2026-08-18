@@ -2,7 +2,7 @@ name: Publish VoiceChat Verda image
 
 on:
   push:
-    branches: [nemotron-labs-voicechat]
+    branches: [main]
     paths:
       - Dockerfile.verda
       - runtime/verda/**
