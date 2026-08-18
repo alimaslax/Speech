@@ -1,0 +1,28 @@
+FROM nvcr.io/nim/nvidia/nemotron-labs-voicechat:latest
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/data/.cache/huggingface \
+    VOICECHAT_CHECKPOINT_DIR=/data/models/voicechat-hf \
+    VOICECHAT_MODEL_REPOSITORY=/data/models/nemotron-voicechat \
+    PORT=7860
+
+# The NVIDIA image supplies the supported CUDA, Triton, and vLLM runtime.
+# These packages add only Verda ingress, persistent HF bootstrap, and private
+# Tailscale access; the model itself is never baked into the image.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-pip nginx ca-certificates curl gnupg \
+    && python3 -m pip install --no-cache-dir "huggingface_hub[hf_xet]" \
+    && curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/jammy.noarmor.gpg \
+      -o /usr/share/keyrings/tailscale-archive-keyring.gpg \
+    && curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/jammy.tailscale-keyring.list \
+      -o /etc/apt/sources.list.d/tailscale.list \
+    && apt-get update && apt-get install -y --no-install-recommends tailscale \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY runtime/verda /app/runtime/verda
+RUN chmod +x /app/runtime/verda/entrypoint.sh
+
+EXPOSE 7860
+ENTRYPOINT ["/app/runtime/verda/entrypoint.sh"]
