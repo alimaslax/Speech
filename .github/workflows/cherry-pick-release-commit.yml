@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - client/voicechat/**
+      - Dockerfile.verda
+      - runtime/verda/**
+      - .github/workflows/publish-verda-image.yml
 
 jobs:
   cherry-pick:

@@ -21,6 +21,11 @@ on:
       - r**
       - weekly-bump*
       - "pull-request/[0-9]+"
+    paths-ignore:
+      - client/voicechat/**
+      - Dockerfile.verda
+      - runtime/verda/**
+      - .github/workflows/publish-verda-image.yml
   workflow_dispatch:
     inputs:
       test_to_run:

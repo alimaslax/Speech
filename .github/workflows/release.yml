@@ -20,6 +20,11 @@ on:
       - "r**"
       - "pull-request/**"
       - "deploy-release/*"
+    paths-ignore:
+      - client/voicechat/**
+      - Dockerfile.verda
+      - runtime/verda/**
+      - .github/workflows/publish-verda-image.yml
   workflow_dispatch:
     inputs:
       release-ref:
