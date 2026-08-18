@@ -17,3 +17,11 @@ coverage.xml
 .git
 **/*.nemo
 **/*.ckpt
+
+# The Verda build does not need the rest of this large training repository.
+*
+!.dockerignore
+!Dockerfile.verda
+!runtime/
+!runtime/verda/
+!runtime/verda/**
