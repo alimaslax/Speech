@@ -1,12 +1,6 @@
 name: Publish VoiceChat Verda image
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - Dockerfile.verda
-      - runtime/verda/**
-      - .github/workflows/publish-verda-image.yml
   workflow_dispatch:
     inputs:
       tag:

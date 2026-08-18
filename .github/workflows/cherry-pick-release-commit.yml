@@ -1,14 +1,7 @@
 name: Create PR to main with cherry-pick from release
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - client/voicechat/**
-      - Dockerfile.verda
-      - runtime/verda/**
-      - .github/workflows/publish-verda-image.yml
+  workflow_dispatch:
 
 jobs:
   cherry-pick:
