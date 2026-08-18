@@ -31,7 +31,9 @@ jobs:
       # as repository secret NGC_API_KEY when anonymous pulls are unavailable;
       # never place it in source or logs.
       - uses: docker/login-action@v3
-        if: ${{ secrets.NGC_API_KEY != '' }}
+        if: env.NGC_API_KEY != ''
+        env:
+          NGC_API_KEY: ${{ secrets.NGC_API_KEY }}
         with:
           registry: nvcr.io
           username: '$oauthtoken'
