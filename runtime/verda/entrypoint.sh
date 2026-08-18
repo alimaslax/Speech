@@ -6,7 +6,8 @@ export VOICECHAT_CHECKPOINT_DIR="${VOICECHAT_CHECKPOINT_DIR:-/data/models/voicec
 export VOICECHAT_MODEL_REPOSITORY="${VOICECHAT_MODEL_REPOSITORY:-/data/models/nemotron-voicechat}"
 export PORT="${PORT:-7860}"
 export TAILSCALE_STATE_DIR="${TAILSCALE_STATE_DIR:-/data/tailscale}"
-mkdir -p "$HF_HOME" "$VOICECHAT_CHECKPOINT_DIR" "$VOICECHAT_MODEL_REPOSITORY"
+mkdir -p "$HF_HOME" "$VOICECHAT_CHECKPOINT_DIR" "$VOICECHAT_MODEL_REPOSITORY" \
+  /tmp/nginx/client_body /tmp/nginx/proxy
 
 nginx -c /app/runtime/verda/nginx.conf -g 'daemon off;' &
 NGINX_PID=$!
